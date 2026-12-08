@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-portable/
+CHOI_HO_SO_SUONG_MU_v2.html
+artifacts/
+test-results/
+playwright-report/
+.checkpoints/
+.netlify/
+*.log

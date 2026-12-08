@@ -1,0 +1,24 @@
+{
+  "name": "ho-so-suong-mu-v2",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hồ Sơ Phố Sương Mù v2 — Trinh Thám Huyền Bí 1889-1890",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "build:portable": "vite build --config vite.singlefile.config.ts && node -e \"const fs=require('fs'); const p=require('path'); fs.copyFileSync('dist-portable/index.html','CHOI_HO_SO_SUONG_MU_v2.html'); fs.copyFileSync('dist-portable/index.html', p.resolve('..','CHOI_HO_SO_SUONG_MU_v2.html'));\"",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "extract:v14": "node scripts/extract-v14-data.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.1",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.2",
+    "vite-plugin-singlefile": "^2.2.0",
+    "vitest": "^3.0.9"
+  }
+}
