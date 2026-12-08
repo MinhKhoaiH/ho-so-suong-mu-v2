@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
 import { ACHIEVEMENTS } from '../../src/data/achievements';
-import { ARTWORK } from '../../src/data/artwork';
+import { ARTWORK, getLocationArtwork, getSuspectPortrait } from '../../src/data/artwork';
 import { CASES, SUSPECT_PROFILES } from '../../src/data/cases';
 import { DEDUCTION_RECIPES } from '../../src/data/deductions';
 import { getUnlockedTimelineForCase, TIMELINE_EVENTS } from '../../src/data/timeline';
@@ -52,6 +52,14 @@ describe('Layer 1 - Core Fidelity & Data Integrity (All 5 Cases)', () => {
     for (const dataUri of Object.values(ARTWORK)) {
       expect(dataUri.startsWith('data:image/webp;base64,')).toBe(true);
     }
+
+    // Suspect portraits & per-location artwork with graceful fallback
+    expect(getSuspectPortrait('julian')?.startsWith('data:image/webp;base64,')).toBe(true);
+    expect(getSuspectPortrait('barnaby')?.startsWith('data:image/webp;base64,')).toBe(true);
+    expect(getSuspectPortrait('unknown_suspect')).toBeUndefined();
+    expect(getLocationArtwork('case01', 'workshop')).not.toBe(ARTWORK.case01);
+    expect(getLocationArtwork('case01', 'basement')).not.toBe(ARTWORK.case01);
+    expect(getLocationArtwork('case01', 'study')).toBe(ARTWORK.case01);
   });
 
   it('fixes v1.4 bug #1: zero orphan evidenceStress keys across all 18 suspects', () => {

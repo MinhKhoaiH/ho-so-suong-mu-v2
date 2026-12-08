@@ -1181,6 +1181,46 @@ a {
   color: var(--crimson);
 }
 
+.suspect-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 1.5px solid var(--brass);
+  background: var(--surface-elevated);
+  flex-shrink: 0;
+}
+
+.suspect-avatar.broken {
+  border-color: var(--crimson);
+  filter: contrast(1.08) saturate(0.82);
+}
+
+.interrogation-portrait {
+  width: 74px;
+  height: 74px;
+  border-radius: 12px;
+  object-fit: cover;
+  object-position: center 18%;
+  border: 2px solid var(--overlay-chip-border);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+  background: #14110e;
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .interrogation-portrait {
+    width: 92px;
+    height: 92px;
+  }
+}
+
+.interrogation-portrait.broken {
+  border-color: #f87171;
+  box-shadow: 0 0 0 2px rgba(224, 108, 101, 0.35), 0 10px 24px rgba(0, 0, 0, 0.6);
+}
+
 /* ==========================================================================
    CENTER COLUMN: SCENE BANNER, PSYCH PANEL, TABBED INTERROGATION & LOG
    ========================================================================== */
@@ -1190,6 +1230,10 @@ a {
   height: 174px;
   border-bottom: 1px solid var(--border);
   overflow: hidden;
+}
+
+.scene-banner.has-portrait {
+  height: 186px;
 }
 
 .scene-banner-img {

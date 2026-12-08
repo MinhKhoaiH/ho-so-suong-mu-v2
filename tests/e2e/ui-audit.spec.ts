@@ -84,6 +84,19 @@ test('Full playable flow: Case 01 Investigation -> Deduction Board -> Timeline -
     fullPage: false,
   });
 
+  // Switch to Sub-Location: Xưởng & Cầu thang phụ -> verify bespoke location artwork renders
+  await page.locator('[data-action="select-location"][data-id="workshop"]').click();
+  await expect(page.locator('.scene-title')).toContainText('Xưởng');
+  const workshopImgLoaded = await page.evaluate(() => {
+    const img = document.querySelector<HTMLImageElement>('.scene-banner-img');
+    return Boolean(img && img.complete && img.naturalWidth > 0);
+  });
+  expect(workshopImgLoaded).toBe(true);
+  await page.screenshot({
+    path: path.join(snapshotDir, 'Case01_Workshop_dark_1280x800.png'),
+    fullPage: false,
+  });
+
   // Switch Notebook to Timeline
   await page.locator('[data-action="set-notebook-tab"][data-tab="timeline"]').click();
   await expect(page.locator('.timeline-list')).toBeVisible();
@@ -95,8 +108,14 @@ test('Full playable flow: Case 01 Investigation -> Deduction Board -> Timeline -
   await page.locator('[data-action="run-deduction"]').click();
   await expect(page.locator('.deduction-result-card')).toContainText('Khoảng trống 30 phút');
 
-  // Interrogate Barnaby -> Present watch via smart preview drawer
+  // Interrogate Barnaby -> verify oil portrait renders & present watch via smart preview drawer
   await page.locator('[data-action="select-suspect"][data-id="barnaby"]').click();
+  await expect(page.locator('.interrogation-portrait')).toBeVisible();
+  const portraitLoaded = await page.evaluate(() => {
+    const img = document.querySelector<HTMLImageElement>('.interrogation-portrait');
+    return Boolean(img && img.complete && img.naturalWidth > 0);
+  });
+  expect(portraitLoaded).toBe(true);
   await page.locator('[data-action="set-interrogation-tab"][data-tab="present"]').click();
   await page.locator('[data-action="select-evidence"][data-evidence-id="c1_watch"]').click();
   await expect(page.locator('.evidence-preview')).toBeVisible();

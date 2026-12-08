@@ -1,5 +1,10 @@
 import { ACHIEVEMENTS } from '../../data/achievements';
-import { ARTWORK, type ArtworkKey } from '../../data/artwork';
+import {
+  ARTWORK,
+  getLocationArtwork,
+  getSuspectPortrait,
+  type ArtworkKey,
+} from '../../data/artwork';
 import { getSuspectProfile } from '../../data/cases';
 import { getDeductionsForCase } from '../../data/deductions';
 import { getTimelineCountForCase, getUnlockedTimelineForCase } from '../../data/timeline';
@@ -78,9 +83,13 @@ export function renderCaseMarkup(ctx: CaseRenderContext): string {
       const broken = Boolean(state.psychBroken[s.id]);
       const active = state.activeType === 'suspect' && state.activeId === s.id;
       const shortName = s.name.replace(/\s*\([^)]*tuổi\)\s*/i, '').trim();
+      const portraitSrc = getSuspectPortrait(s.id);
+      const avatarHtml = portraitSrc
+        ? `<img class="suspect-avatar ${broken ? 'broken' : ''}" src="${portraitSrc}" alt="${escapeHtml(shortName)}" decoding="sync" />`
+        : `<div class="monogram ${broken ? 'broken' : ''}">${escapeHtml(getInitials(s.name))}</div>`;
       return `
         <button type="button" class="nav-item ${active ? 'active' : ''}" data-action="select-suspect" data-id="${s.id}">
-          <div class="monogram ${broken ? 'broken' : ''}">${escapeHtml(getInitials(s.name))}</div>
+          ${avatarHtml}
           <div class="nav-item-main">
             <div class="nav-item-title">${escapeHtml(shortName)}</div>
             <div class="nav-item-sub">${escapeHtml(s.role)}</div>
@@ -225,6 +234,7 @@ function renderCenterScene(ctx: CaseRenderContext): string {
 
   if (state.activeType === 'location') {
     const loc = caseObj.locations[state.activeId] ?? Object.values(caseObj.locations)[0];
+    const locArtSrc = getLocationArtwork(caseObj.id, loc.id);
     const spotsHtml = loc.spots
       .map((spot) => {
         const inspected = state.inspectedSpots.includes(spot.id);
@@ -258,7 +268,7 @@ function renderCenterScene(ctx: CaseRenderContext): string {
     return `
       <div class="panel panel-flush">
         <div class="scene-banner">
-          <img class="scene-banner-img" src="${artSrc}" alt="${escapeHtml(loc.name)}" />
+          <img class="scene-banner-img" src="${locArtSrc}" alt="${escapeHtml(loc.name)}" decoding="sync" />
           <div class="mist-layer"></div>
           <div class="scene-banner-scrim"></div>
           <div class="scene-banner-top">
@@ -360,11 +370,15 @@ function renderCenterScene(ctx: CaseRenderContext): string {
 
   const activeTab: InterrogationTab = state.interrogationTab;
   const ownedEvidenceCount = state.items.length + state.clues.length;
+  const suspectPortrait = getSuspectPortrait(suspect.id);
+  const bannerPortraitHtml = suspectPortrait
+    ? `<img class="interrogation-portrait ${broken ? 'broken' : ''}" src="${suspectPortrait}" alt="Chân dung ${escapeHtml(suspect.name)}" decoding="sync" />`
+    : `<div class="monogram ${broken ? 'broken' : ''}" style="width:42px;height:42px;font-size:15px">${escapeHtml(getInitials(suspect.name))}</div>`;
 
   return `
     <div class="panel panel-flush">
-      <div class="scene-banner">
-        <img class="scene-banner-img" src="${artSrc}" alt="${escapeHtml(suspect.name)}" />
+      <div class="scene-banner ${suspectPortrait ? 'has-portrait' : ''}">
+        <img class="scene-banner-img" src="${artSrc}" alt="${escapeHtml(suspect.name)}" decoding="sync" />
         <div class="mist-layer"></div>
         <div class="scene-banner-scrim"></div>
         <div class="scene-banner-top">
@@ -376,9 +390,7 @@ function renderCenterScene(ctx: CaseRenderContext): string {
             <h2 class="scene-title">${escapeHtml(suspect.name)}</h2>
             <div class="scene-sub">${escapeHtml(suspect.role)}</div>
           </div>
-          <div class="monogram ${broken ? 'broken' : ''}" style="width:42px;height:42px;font-size:15px">
-            ${escapeHtml(getInitials(suspect.name))}
-          </div>
+          ${bannerPortraitHtml}
         </div>
       </div>
 
