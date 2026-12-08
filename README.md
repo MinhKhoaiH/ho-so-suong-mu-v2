@@ -1,8 +1,9 @@
 # Hồ Sơ Phố Sương Mù v2 (1889–1890)
 
-## Bấm để chơi ngay (100% Offline)
-- Mở trực tiếp file **`CHOI_HO_SO_SUONG_MU_v2.html`** (ngay tại thư mục gốc này) bằng trình duyệt Chrome / Edge / Cốc Cốc.
-- Không cần cài đặt, không cần Internet (chỉ cần kết nối mạng nếu bật thêm tính năng Hỏi cung AI tự do).
+## Bấm để chơi ngay
+- **Chơi trực tuyến (Điện thoại & Máy tính):** https://ho-so-pho-suong-mu-v2.netlify.app
+- **Chơi 100% Offline:** Tải và mở trực tiếp file **`CHOI_HO_SO_SUONG_MU_v2.html`** (ngay tại thư mục gốc này) bằng trình duyệt Chrome / Edge / Cốc Cốc / Safari.
+- Không cần cài đặt, không cần Internet cho bản offline (chỉ cần kết nối mạng nếu bật thêm tính năng Hỏi cung AI tự do).
 
 ## Dành cho lập trình & kiểm thử
 - `npm run dev` — Chạy môi trường phát triển Vite
